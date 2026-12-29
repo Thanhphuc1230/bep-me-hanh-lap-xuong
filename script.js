@@ -1,10 +1,20 @@
 (function () {
+  const FOCUSABLE = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
   const zaloModal = document.getElementById('zaloModal');
   const quickMsg = document.getElementById('quickMsg');
   const copyMsgBtn = document.getElementById('copyMsgBtn');
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
 
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+
+  let activeDialog = null;
+  let lastTrigger = null;
+
+  // Mobile/Tablet hamburger menu
   if (menuToggle && mainNav) {
     menuToggle.addEventListener('click', () => {
       const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
@@ -20,39 +30,88 @@
     });
   }
 
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxCaption = document.getElementById('lightboxCaption');
+  // Collapsible sections ("Xem thêm" / "Thu gọn")
+  document.querySelectorAll('[data-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-toggle');
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const willOpen = target.hidden;
+      target.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+      btn.textContent = willOpen
+        ? btn.getAttribute('data-label-open') || 'Thu gọn'
+        : btn.getAttribute('data-label-closed') || 'Xem thêm';
+    });
+  });
 
-  function openZaloModal(presetText) {
-    if (presetText && quickMsg) {
-      quickMsg.value = presetText;
+  // Focus trap helper for accessible modals (supports position: fixed controls)
+  function trapFocus(e) {
+    if (!activeDialog || e.key !== 'Tab') return;
+    const focusables = Array.from(activeDialog.querySelectorAll(FOCUSABLE)).filter(
+      (el) => el.getClientRects().length > 0
+    );
+    if (!focusables.length) {
+      e.preventDefault();
+      return;
     }
-    zaloModal.hidden = false;
+    if (focusables.length === 1) {
+      e.preventDefault();
+      focusables[0].focus();
+      return;
+    }
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !activeDialog.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !activeDialog.contains(document.activeElement))) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  function openDialog(dialog, triggerEl) {
+    lastTrigger = triggerEl || document.activeElement;
+    activeDialog = dialog;
+    dialog.hidden = false;
     document.body.style.overflow = 'hidden';
+    const firstFocusable = dialog.querySelector(FOCUSABLE);
+    if (firstFocusable) firstFocusable.focus();
   }
 
-  function closeZaloModal() {
-    zaloModal.hidden = true;
+  function closeDialog(dialog) {
+    if (!dialog || dialog.hidden) return;
+    dialog.hidden = true;
+    if (dialog === lightbox) lightboxImg.src = '';
     document.body.style.overflow = '';
+    activeDialog = null;
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+    lastTrigger = null;
   }
 
+  // Zalo modal triggers
   document.querySelectorAll('[data-open-zalo]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      openZaloModal(btn.getAttribute('data-preset'));
+      const preset = btn.getAttribute('data-preset');
+      if (preset && quickMsg) quickMsg.value = preset;
+      openDialog(zaloModal, btn);
     });
   });
 
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-    btn.addEventListener('click', closeZaloModal);
+    btn.addEventListener('click', () => closeDialog(zaloModal));
   });
 
   if (zaloModal) {
     zaloModal.addEventListener('click', (e) => {
-      if (e.target === zaloModal) closeZaloModal();
+      if (e.target === zaloModal) closeDialog(zaloModal);
     });
   }
 
+  // Quick message copy & chips
   if (copyMsgBtn && quickMsg) {
     copyMsgBtn.addEventListener('click', async () => {
       try {
@@ -65,24 +124,20 @@
       } catch {
         quickMsg.select();
         document.execCommand('copy');
-        copyMsgBtn.textContent = 'Đã sao chép tin nhắn mẫu!';
+        copyMsgBtn.textContent = 'Đã sao chép tin nhắn!';
       }
     });
   }
 
-  // Quick preset chips in Zalo modal
   const chips = document.querySelectorAll('[data-chip]');
   chips.forEach((chip) => {
     chip.addEventListener('click', () => {
       chips.forEach((c) => c.classList.remove('is-active'));
       chip.classList.add('is-active');
-      if (quickMsg) {
-        quickMsg.value = chip.getAttribute('data-chip') || '';
-      }
+      if (quickMsg) quickMsg.value = chip.getAttribute('data-chip') || '';
     });
   });
 
-  // Auto-copy message when clicking a Zalo open button inside modal
   document.querySelectorAll('.zalo-open-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (quickMsg && navigator.clipboard) {
@@ -91,7 +146,38 @@
     });
   });
 
-  // Hide floating dock when the Contact/Footer area is visible so it never overlaps footer links
+  // Lightbox triggers
+  document.querySelectorAll('[data-lightbox]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const src = btn.getAttribute('data-lightbox');
+      const caption = btn.getAttribute('data-caption') || '';
+      lightboxImg.src = src;
+      lightboxImg.alt = caption || 'Ảnh thật Bếp Mẹ Hạnh';
+      lightboxCaption.textContent = caption;
+      openDialog(lightbox, btn);
+    });
+  });
+
+  document.querySelectorAll('[data-close-lightbox]').forEach((btn) => {
+    btn.addEventListener('click', () => closeDialog(lightbox));
+  });
+
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeDialog(lightbox);
+    });
+  }
+
+  // Global keyboard: Escape closes active dialog, Tab traps focus inside
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeDialog) {
+      closeDialog(activeDialog);
+    } else if (e.key === 'Tab' && activeDialog) {
+      trapFocus(e);
+    }
+  });
+
+  // Hide floating dock when Contact/Footer is in view
   const floatingDock = document.querySelector('.floating-dock');
   const contactSection = document.getElementById('lien-he');
   const siteFooter = document.querySelector('.site-footer');
@@ -100,11 +186,8 @@
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            visibleTargets.add(entry.target);
-          } else {
-            visibleTargets.delete(entry.target);
-          }
+          if (entry.isIntersecting) visibleTargets.add(entry.target);
+          else visibleTargets.delete(entry.target);
         });
         floatingDock.classList.toggle('is-hidden', visibleTargets.size > 0);
       },
@@ -113,42 +196,4 @@
     if (contactSection) observer.observe(contactSection);
     if (siteFooter) observer.observe(siteFooter);
   }
-
-  // Lightbox for real photos
-  function openLightbox(src, caption) {
-    lightboxImg.src = src;
-    lightboxImg.alt = caption || 'Ảnh thật Bếp Mẹ Hạnh';
-    lightboxCaption.textContent = caption || '';
-    lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    lightbox.hidden = true;
-    lightboxImg.src = '';
-    document.body.style.overflow = '';
-  }
-
-  document.querySelectorAll('[data-lightbox]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      openLightbox(btn.getAttribute('data-lightbox'), btn.getAttribute('data-caption'));
-    });
-  });
-
-  document.querySelectorAll('[data-close-lightbox]').forEach((btn) => {
-    btn.addEventListener('click', closeLightbox);
-  });
-
-  if (lightbox) {
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (zaloModal && !zaloModal.hidden) closeZaloModal();
-      if (lightbox && !lightbox.hidden) closeLightbox();
-    }
-  });
 })();

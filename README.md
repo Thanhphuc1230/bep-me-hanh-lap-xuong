@@ -1,6 +1,6 @@
-# Bếp Mẹ Hạnh — Lạp Xưởng Nhà Làm (Mang Thít, Vĩnh Long)
+# Bếp Mẹ Hạnh — Lạp Xưởng Nhà Làm (Nhơn Phú, Vĩnh Long)
 
-Landing page giới thiệu **Lạp Xưởng Nhà Làm Bếp Mẹ Hạnh** tại ấp Mỹ Điền, xã Mỹ Phước, huyện Mang Thít, tỉnh Vĩnh Long (khu gạch gốm đỏ).
+Landing page giới thiệu **Lạp Xưởng Nhà Làm Bếp Mẹ Hạnh** tại Ấp Mỹ Điền, xã Nhơn Phú, Vĩnh Long (Mang Thít cũ).
 
 ## Liên hệ & Đặt hàng qua Zalo
 - **Zalo 1 (Mẹ Hạnh):** `0776 679 047` — https://zalo.me/0776679047
