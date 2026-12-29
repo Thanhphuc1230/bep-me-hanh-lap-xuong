@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thanhphuc1230.github.io/bep-me-hanh-lap-xuong/sitemap.xml
