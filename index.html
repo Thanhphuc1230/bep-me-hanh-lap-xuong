@@ -39,7 +39,7 @@
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Điều hướng chính">
+      <nav class="main-nav" id="mainNav" aria-label="Điều hướng chính">
         <a href="#ve-chung-toi">Chuyện bếp nhà</a>
         <a href="#thanh-phan">Thành phần</a>
         <a href="#cach-chien">Cách chiên nước</a>
@@ -47,9 +47,16 @@
         <a href="#lien-he">Đặt hàng</a>
       </nav>
 
-      <button type="button" class="btn btn-primary btn-sm" data-open-zalo>
-        Đặt hàng · Zalo
-      </button>
+      <div class="header-right">
+        <button type="button" class="btn btn-primary btn-sm" data-open-zalo>
+          Đặt hàng · Zalo
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mainNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
