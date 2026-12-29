@@ -65,9 +65,9 @@
     });
   });
 
-  // Auto-copy message when clicking a Zalo contact row inside modal
-  document.querySelectorAll('.zalo-row').forEach((row) => {
-    row.addEventListener('click', () => {
+  // Auto-copy message when clicking a Zalo open button inside modal
+  document.querySelectorAll('.zalo-open-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
       if (quickMsg && navigator.clipboard) {
         navigator.clipboard.writeText(quickMsg.value.trim()).catch(() => {});
       }
