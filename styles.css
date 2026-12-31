@@ -596,7 +596,29 @@ h1, h2, h3 {
 }
 
 .guide-grid {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: stretch;
+}
+
+.guide-steps-wrap {
+  margin-top: 20px;
+}
+
+.photo-match {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.photo-match img {
+  flex: 1 1 auto;
+  min-height: 360px;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.story-layout {
+  align-items: center;
 }
 
 .story-text h2,
@@ -1195,7 +1217,10 @@ h1, h2, h3 {
   }
 
   .hero-media img,
-  .photo-card img {
+  .photo-card img,
+  .photo-match img {
+    flex: none;
+    min-height: 0;
     aspect-ratio: 16 / 10;
     max-height: 420px;
   }
