@@ -916,30 +916,41 @@ h1, h2, h3 {
   color: var(--accent);
 }
 
-/* Single Clean Floating Zalo Button */
+/* Floating Dock: Move to Top + 2 Zalo Contacts */
 .floating-dock {
   position: fixed;
   right: 22px;
   bottom: 24px;
   z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.float-zalo-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.floating-dock.is-hidden {
+.float-zalo-group.is-hidden {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(10px);
   pointer-events: none;
+  display: none;
 }
 
 .float-btn {
-  width: 56px;
-  height: 56px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   border: 0;
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 26px rgba(0, 104, 255, 0.28);
-  transition: transform 0.16s ease;
+  position: relative;
+  transition: transform 0.16s ease, opacity 0.2s ease, background-color 0.16s ease;
 }
 
 .float-btn:hover {
@@ -949,11 +960,80 @@ h1, h2, h3 {
 .float-zalo {
   background: var(--zalo);
   color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 104, 255, 0.28);
+}
+
+.float-zalo-alt {
+  background: #0052cc;
+}
+
+.float-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffffff;
+  line-height: 1;
+}
+
+.float-top {
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 8px 20px rgba(28, 25, 23, 0.12);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+.float-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.float-top:hover {
+  background: var(--bg-soft);
+}
+
+.float-top svg {
+  width: 22px;
+  height: 22px;
 }
 
 .icon-zalo-lg {
-  width: 28px;
-  height: 28px;
+  width: 27px;
+  height: 27px;
+}
+
+.float-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.float-btn:hover .float-tooltip,
+.float-btn:focus-visible .float-tooltip {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 /* Mobile Bottom Sticky Bar */
@@ -1116,15 +1196,18 @@ h1, h2, h3 {
   color: var(--accent);
 }
 
-/* Lightbox */
+/* Lightbox — Prev/Next + Counter + Thumbnails */
 .lightbox-backdrop {
   position: fixed;
   inset: 0;
   z-index: 90;
-  background: rgba(20, 18, 16, 0.92);
-  display: grid;
-  place-items: center;
-  padding: 20px;
+  background: rgba(18, 16, 14, 0.94);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 64px 72px 24px;
 }
 
 .lightbox-backdrop[hidden] {
@@ -1134,33 +1217,127 @@ h1, h2, h3 {
 .lightbox-close {
   position: fixed;
   top: 16px;
-  right: 16px;
+  right: 18px;
   width: 48px;
   height: 48px;
   border-radius: 50%;
   border: 0;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.18);
   color: #ffffff;
   font-size: 28px;
   line-height: 1;
+  transition: background-color 0.16s ease;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.lightbox-counter {
+  position: fixed;
+  top: 24px;
+  left: 22px;
+  color: #f0eee9;
+  font-size: 14px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.lightbox-nav svg {
+  width: 26px;
+  height: 26px;
+}
+
+.lightbox-prev {
+  left: 18px;
+}
+
+.lightbox-next {
+  right: 18px;
 }
 
 .lightbox-figure {
   margin: 0;
-  max-width: min(880px, 100%);
+  max-width: min(860px, 100%);
   text-align: center;
 }
 
 .lightbox-figure img {
-  max-height: 78vh;
+  max-height: 66vh;
   margin-inline: auto;
   border-radius: var(--radius-md);
+  transition: opacity 0.18s ease;
+}
+
+.lightbox-figure img.is-switching {
+  opacity: 0.35;
 }
 
 .lightbox-figure figcaption {
-  margin-top: 12px;
+  margin-top: 10px;
   color: #f0eee9;
   font-size: 14px;
+}
+
+.lightbox-thumbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 4px;
+}
+
+.lightbox-thumb {
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: transparent;
+  opacity: 0.55;
+  flex-shrink: 0;
+  transition: opacity 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.lightbox-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lightbox-thumb:hover {
+  opacity: 0.9;
+}
+
+.lightbox-thumb.is-active {
+  opacity: 1;
+  border-color: #ffffff;
+  transform: scale(1.06);
 }
 
 /* ==========================================================================
@@ -1305,7 +1482,44 @@ h1, h2, h3 {
   }
 
   .floating-dock {
+    right: 14px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .float-zalo-group {
     display: none;
+  }
+
+  .float-top {
+    width: 46px;
+    height: 46px;
+  }
+
+  .float-tooltip {
+    display: none;
+  }
+
+  .lightbox-backdrop {
+    padding: 64px 14px 20px;
+  }
+
+  .lightbox-nav {
+    width: 44px;
+    height: 44px;
+    background: rgba(18, 16, 14, 0.65);
+  }
+
+  .lightbox-prev {
+    left: 10px;
+  }
+
+  .lightbox-next {
+    right: 10px;
+  }
+
+  .lightbox-thumb {
+    width: 50px;
+    height: 50px;
   }
 
   .mobile-bar {

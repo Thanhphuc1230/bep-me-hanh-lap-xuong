@@ -10,6 +10,13 @@
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+  const lightboxThumbs = document.getElementById('lightboxThumbs');
+
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  const floatZaloGroup = document.getElementById('floatZaloGroup');
 
   let activeDialog = null;
   let lastTrigger = null;
@@ -146,17 +153,83 @@
     });
   });
 
-  // Lightbox triggers
-  document.querySelectorAll('[data-lightbox]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const src = btn.getAttribute('data-lightbox');
-      const caption = btn.getAttribute('data-caption') || '';
-      lightboxImg.src = src;
-      lightboxImg.alt = caption || 'Ảnh thật Bếp Mẹ Hạnh';
-      lightboxCaption.textContent = caption;
-      openDialog(lightbox, btn);
+  // Enhanced Lightbox (Gallery list + Prev/Next + Counter + Thumbnails + Swipe)
+  const galleryItems = Array.from(document.querySelectorAll('[data-lightbox]')).map((el) => {
+    const thumbImg = el.querySelector('img');
+    return {
+      el,
+      src: el.getAttribute('data-lightbox'),
+      thumb: thumbImg ? (thumbImg.currentSrc || thumbImg.getAttribute('src')) : el.getAttribute('data-lightbox'),
+      caption: el.getAttribute('data-caption') || '',
+    };
+  });
+
+  let currentIdx = 0;
+
+  function renderLightboxThumbs() {
+    if (!lightboxThumbs) return;
+    lightboxThumbs.innerHTML = '';
+    galleryItems.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lightbox-thumb' + (idx === currentIdx ? ' is-active' : '');
+      btn.setAttribute('aria-label', `Xem ảnh ${idx + 1}: ${item.caption}`);
+      const img = document.createElement('img');
+      img.src = item.thumb;
+      img.alt = '';
+      btn.appendChild(img);
+      btn.addEventListener('click', () => showSlide(idx));
+      lightboxThumbs.appendChild(btn);
+    });
+  }
+
+  function showSlide(idx) {
+    if (!galleryItems.length) return;
+    currentIdx = (idx + galleryItems.length) % galleryItems.length;
+    const item = galleryItems[currentIdx];
+    lightboxImg.classList.add('is-switching');
+    const nextImg = new Image();
+    nextImg.onload = () => {
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.caption || 'Ảnh thật Bếp Mẹ Hạnh';
+      lightboxImg.classList.remove('is-switching');
+    };
+    nextImg.onerror = () => {
+      lightboxImg.src = item.src;
+      lightboxImg.classList.remove('is-switching');
+    };
+    nextImg.src = item.src;
+    lightboxCaption.textContent = item.caption;
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `${currentIdx + 1} / ${galleryItems.length}`;
+    }
+    if (lightboxThumbs) {
+      lightboxThumbs.querySelectorAll('.lightbox-thumb').forEach((t, i) => {
+        t.classList.toggle('is-active', i === currentIdx);
+      });
+    }
+  }
+
+  galleryItems.forEach((item, idx) => {
+    item.el.addEventListener('click', () => {
+      currentIdx = idx;
+      renderLightboxThumbs();
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.caption || 'Ảnh thật Bếp Mẹ Hạnh';
+      lightboxCaption.textContent = item.caption;
+      if (lightboxCounter) {
+        lightboxCounter.textContent = `${currentIdx + 1} / ${galleryItems.length}`;
+      }
+      openDialog(lightbox, item.el);
     });
   });
+
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', () => showSlide(currentIdx - 1));
+  }
+  if (lightboxNext) {
+    lightboxNext.addEventListener('click', () => showSlide(currentIdx + 1));
+  }
 
   document.querySelectorAll('[data-close-lightbox]').forEach((btn) => {
     btn.addEventListener('click', () => closeDialog(lightbox));
@@ -166,22 +239,48 @@
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeDialog(lightbox);
     });
+
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        showSlide(dx < 0 ? currentIdx + 1 : currentIdx - 1);
+      }
+    }, { passive: true });
   }
 
-  // Global keyboard: Escape closes active dialog, Tab traps focus inside
+  // Global keyboard: Escape closes, Tab traps, Left/Right browses lightbox
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && activeDialog) {
       closeDialog(activeDialog);
     } else if (e.key === 'Tab' && activeDialog) {
       trapFocus(e);
+    } else if (activeDialog === lightbox && e.key === 'ArrowLeft') {
+      showSlide(currentIdx - 1);
+    } else if (activeDialog === lightbox && e.key === 'ArrowRight') {
+      showSlide(currentIdx + 1);
     }
   });
 
-  // Hide floating dock when Contact/Footer is in view
-  const floatingDock = document.querySelector('.floating-dock');
+  // Move-to-top button visibility & smooth scroll
+  if (scrollTopBtn) {
+    const toggleTopBtn = () => {
+      scrollTopBtn.classList.toggle('is-visible', window.scrollY > 320);
+    };
+    window.addEventListener('scroll', toggleTopBtn, { passive: true });
+    toggleTopBtn();
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Hide only the 2 floating Zalo buttons when Contact/Footer is in view
   const contactSection = document.getElementById('lien-he');
   const siteFooter = document.querySelector('.site-footer');
-  if (floatingDock && 'IntersectionObserver' in window) {
+  if (floatZaloGroup && 'IntersectionObserver' in window) {
     const visibleTargets = new Set();
     const observer = new IntersectionObserver(
       (entries) => {
@@ -189,7 +288,7 @@
           if (entry.isIntersecting) visibleTargets.add(entry.target);
           else visibleTargets.delete(entry.target);
         });
-        floatingDock.classList.toggle('is-hidden', visibleTargets.size > 0);
+        floatZaloGroup.classList.toggle('is-hidden', visibleTargets.size > 0);
       },
       { threshold: 0.1 }
     );
