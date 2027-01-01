@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20270101" />
+  <link rel="stylesheet" href="styles.css?v=20270101b" />
 
   <!-- Structured Data: LocalBusiness + Product -->
   <script type="application/ld+json">
@@ -115,9 +115,7 @@
       </nav>
 
       <div class="header-right">
-        <button type="button" class="btn btn-primary btn-sm header-cta" data-open-zalo>
-          Đặt qua Zalo
-        </button>
+        <a href="#lien-he" class="btn btn-primary btn-sm header-cta">Liên hệ</a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mainNav">
           <span></span>
           <span></span>
@@ -150,14 +148,9 @@
             </div>
           </div>
 
-          <div class="hero-cta">
-            <button type="button" class="btn btn-primary btn-lg" data-open-zalo data-preset="Chào Bếp Mẹ Hạnh, mình muốn đặt lạp xưởng nhà làm nhé!">
-              <svg class="icon-zalo" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="currentColor" d="M12 2C6.48 2 2 6.03 2 11c0 2.75 1.38 5.21 3.55 6.86L4.6 21.6a.6.6 0 0 0 .82.7l3.84-1.78c.88.24 1.8.38 2.74.38 5.52 0 10-4.03 10-9S17.52 2 12 2zm-3.2 12.1H5.95a.55.55 0 0 1-.46-.85l2.14-3.2H6.1a.55.55 0 1 1 0-1.1h2.55a.55.55 0 0 1 .46.85l-2.14 3.2H8.8a.55.55 0 1 1 0 1.1zm3.42 0a.55.55 0 0 1-.55-.55v-.22a1.7 1.7 0 0 1-1.2.47c-1.02 0-1.82-.85-1.82-1.93s.8-1.93 1.82-1.93c.47 0 .9.19 1.2.47v-.16a.55.55 0 1 1 1.1 0v3.3a.55.55 0 0 1-.55.55zm1.73 0a.55.55 0 0 1-.55-.55V8.6a.55.55 0 1 1 1.1 0v4.95a.55.55 0 0 1-.55.55zm2.95 0c-1.08 0-1.95-.86-1.95-1.93s.87-1.93 1.95-1.93 1.95.86 1.95 1.93-.87 1.93-1.95 1.93zm-6.15-3.06c-.5 0-.88.39-.88.93s.38.93.88.93.88-.39.88-.93-.38-.93-.88-.93zm6.15 0c-.5 0-.88.39-.88.93s.38.93.88.93.88-.39.88-.93-.38-.93-.88-.93z"/>
-              </svg>
-              <span>Đặt hàng qua Zalo / SĐT</span>
-            </button>
-            <a href="#gia-dat-hang" class="btn btn-outline btn-lg hero-secondary-btn">Xem giá &amp; quy cách</a>
+          <div class="hero-phones" aria-label="Số điện thoại đặt hàng trực tiếp">
+            <a href="tel:0776679047" class="btn btn-primary btn-lg">Mẹ Hạnh · 0776 679 047</a>
+            <a href="tel:0896415363" class="btn btn-outline btn-lg hero-secondary-btn">Quỳnh Như · 0896 415 363</a>
           </div>
         </div>
 
@@ -195,9 +188,6 @@
               <p class="pack-price">Liên hệ báo giá</p>
               <p class="pack-desc">Gọn gàng cho 3–4 bữa cơm gia đình, đóng túi hút chân không sạch sẽ.</p>
             </div>
-            <button type="button" class="btn btn-outline" data-open-zalo data-preset="Chào Bếp Mẹ Hạnh, mình muốn đặt 1 bịch 500g lạp xưởng nhà làm nhé!">
-              Đặt bịch 500g
-            </button>
           </article>
 
           <article class="pack-card pack-card-featured">
@@ -207,9 +197,6 @@
               <p class="pack-price">220.000đ</p>
               <p class="pack-desc">Chia sẵn 2 bịch riêng — ăn 1 bịch ngăn mát, cất 1 bịch ngăn đông hoặc mang biếu người thân.</p>
             </div>
-            <button type="button" class="btn btn-primary" data-open-zalo data-preset="Chào Bếp Mẹ Hạnh, mình muốn đặt combo 1kg (2 bịch 500g) lạp xưởng nhà làm nhé!">
-              Đặt combo 1kg
-            </button>
           </article>
         </div>
 
@@ -642,57 +629,15 @@
     </div>
   </div>
 
-  <!-- Mobile Bottom Sticky Bar -->
-  <div class="mobile-bar" aria-label="Đặt hàng nhanh trên điện thoại">
-    <button type="button" class="mobile-bar-cta" data-open-zalo>
-      <svg class="icon-zalo" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M12 2C6.48 2 2 6.03 2 11c0 2.75 1.38 5.21 3.55 6.86L4.6 21.6a.6.6 0 0 0 .82.7l3.84-1.78c.88.24 1.8.38 2.74.38 5.52 0 10-4.03 10-9S17.52 2 12 2zm-3.2 12.1H5.95a.55.55 0 0 1-.46-.85l2.14-3.2H6.1a.55.55 0 1 1 0-1.1h2.55a.55.55 0 0 1 .46.85l-2.14 3.2H8.8a.55.55 0 1 1 0 1.1zm3.42 0a.55.55 0 0 1-.55-.55v-.22a1.7 1.7 0 0 1-1.2.47c-1.02 0-1.82-.85-1.82-1.93s.8-1.93 1.82-1.93c.47 0 .9.19 1.2.47v-.16a.55.55 0 1 1 1.1 0v3.3a.55.55 0 0 1-.55.55zm1.73 0a.55.55 0 0 1-.55-.55V8.6a.55.55 0 1 1 1.1 0v4.95a.55.55 0 0 1-.55.55zm2.95 0c-1.08 0-1.95-.86-1.95-1.93s.87-1.93 1.95-1.93 1.95.86 1.95 1.93-.87 1.93-1.95 1.93zm-6.15-3.06c-.5 0-.88.39-.88.93s.38.93.88.93.88-.39.88-.93-.38-.93-.88-.93zm6.15 0c-.5 0-.88.39-.88.93s.38.93.88.93.88-.39.88-.93-.38-.93-.88-.93z"/>
-      </svg>
-      <span>Đặt hàng qua Zalo / SĐT</span>
-    </button>
-  </div>
-
-  <!-- Zalo & Phone Popup Modal (Focus Trap + Esc + Return Focus) -->
-  <div class="modal-backdrop" id="zaloModal" hidden role="dialog" aria-modal="true" aria-labelledby="zaloModalTitle">
-    <div class="modal-sheet">
-      <button type="button" class="modal-close" data-close-modal aria-label="Đóng khung đặt hàng">&times;</button>
-      <div class="modal-head">
-        <h3 id="zaloModalTitle">Đặt lạp xưởng Bếp Mẹ Hạnh</h3>
-        <p>Chọn số bên dưới để mở Zalo hoặc bấm số điện thoại để gọi trực tiếp.</p>
-      </div>
-
-      <div class="quick-msg-box">
-        <div class="quick-chips" role="group" aria-label="Chọn nhanh quy cách">
-          <button type="button" class="chip" data-chip="Chào Bếp Mẹ Hạnh, mình muốn đặt 1 bịch 500g lạp xưởng nhà làm nhé!">Đặt 500g</button>
-          <button type="button" class="chip" data-chip="Chào Bếp Mẹ Hạnh, mình muốn đặt combo 1kg (2 bịch 500g) lạp xưởng nhà làm nhé!">Đặt 1kg</button>
-          <button type="button" class="chip" data-chip="Chào Bếp Mẹ Hạnh, mình muốn đặt từ 2kg làm quà biếu, tư vấn giúp mình nhé!">Đặt 2kg+</button>
-        </div>
-        <label for="quickMsg">Tin nhắn mẫu (tự sao chép khi bấm Mở Zalo):</label>
-        <textarea id="quickMsg" rows="2">Chào Bếp Mẹ Hạnh, mình muốn đặt lạp xưởng nhà làm nhé!</textarea>
-        <button type="button" class="btn-copy" id="copyMsgBtn">Sao chép tin nhắn</button>
-      </div>
-
-      <div class="modal-contacts">
-        <div class="zalo-row">
-          <div class="zalo-info">
-            <strong>Mẹ Hạnh (Bếp Mẹ Hạnh)</strong>
-            <a href="tel:0776679047" class="zalo-phone-inline">0776 679 047</a>
-          </div>
-          <a href="https://zalo.me/0776679047" target="_blank" rel="noopener noreferrer" class="btn btn-zalo zalo-open-btn">
-            Mở Zalo
-          </a>
-        </div>
-
-        <div class="zalo-row">
-          <div class="zalo-info">
-            <strong>Quỳnh Như (Chốt đơn nhanh)</strong>
-            <a href="tel:0896415363" class="zalo-phone-inline">0896 415 363</a>
-          </div>
-          <a href="https://zalo.me/0896415363" target="_blank" rel="noopener noreferrer" class="btn btn-zalo zalo-open-btn">
-            Mở Zalo
-          </a>
-        </div>
-      </div>
+  <!-- Mobile Bottom Sticky Bar: 2 Direct Zalo Buttons -->
+  <div class="mobile-bar" aria-label="Nhắn Zalo nhanh trên điện thoại">
+    <div class="mobile-bar-grid">
+      <a href="https://zalo.me/0776679047" target="_blank" rel="noopener noreferrer" class="mobile-bar-cta">
+        Zalo Mẹ Hạnh
+      </a>
+      <a href="https://zalo.me/0896415363" target="_blank" rel="noopener noreferrer" class="mobile-bar-cta mobile-bar-cta-alt">
+        Zalo Quỳnh Như
+      </a>
     </div>
   </div>
 
@@ -722,6 +667,6 @@
     <div class="lightbox-thumbs" id="lightboxThumbs" aria-label="Chọn nhanh ảnh khác"></div>
   </div>
 
-  <script src="script.js?v=20270101"></script>
+  <script src="script.js?v=20270101b"></script>
 </body>
 </html>

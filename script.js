@@ -1,9 +1,6 @@
 (function () {
   const FOCUSABLE = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-  const zaloModal = document.getElementById('zaloModal');
-  const quickMsg = document.getElementById('quickMsg');
-  const copyMsgBtn = document.getElementById('copyMsgBtn');
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
 
@@ -99,61 +96,7 @@
     lastTrigger = null;
   }
 
-  // Zalo modal triggers
-  document.querySelectorAll('[data-open-zalo]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const preset = btn.getAttribute('data-preset');
-      if (preset && quickMsg) quickMsg.value = preset;
-      openDialog(zaloModal, btn);
-    });
-  });
-
-  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-    btn.addEventListener('click', () => closeDialog(zaloModal));
-  });
-
-  if (zaloModal) {
-    zaloModal.addEventListener('click', (e) => {
-      if (e.target === zaloModal) closeDialog(zaloModal);
-    });
-  }
-
-  // Quick message copy & chips
-  if (copyMsgBtn && quickMsg) {
-    copyMsgBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(quickMsg.value.trim());
-        const original = copyMsgBtn.textContent;
-        copyMsgBtn.textContent = 'Đã sao chép — mở Zalo dán là gửi ngay!';
-        setTimeout(() => {
-          copyMsgBtn.textContent = original;
-        }, 2200);
-      } catch {
-        quickMsg.select();
-        document.execCommand('copy');
-        copyMsgBtn.textContent = 'Đã sao chép tin nhắn!';
-      }
-    });
-  }
-
-  const chips = document.querySelectorAll('[data-chip]');
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      chips.forEach((c) => c.classList.remove('is-active'));
-      chip.classList.add('is-active');
-      if (quickMsg) quickMsg.value = chip.getAttribute('data-chip') || '';
-    });
-  });
-
-  document.querySelectorAll('.zalo-open-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (quickMsg && navigator.clipboard) {
-        navigator.clipboard.writeText(quickMsg.value.trim()).catch(() => {});
-      }
-    });
-  });
-
-  // Enhanced Lightbox (supports separate groups: gallery vs feedback)
+  // Lightbox (supports separate groups: gallery vs feedback)
   const allLightboxEls = Array.from(document.querySelectorAll('[data-lightbox]'));
   const lightboxGroups = {};
   allLightboxEls.forEach((el) => {
