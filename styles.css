@@ -558,32 +558,119 @@ h1, h2, h3 {
   color: var(--ink);
 }
 
-/* 5. KHÁCH NHẬN XÉT ([TODO] placeholders) */
-.notes-grid {
+/* 5. KHÁCH NHẬN XÉT — Responsive Feedback Carousel */
+.carousel-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  place-items: center;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.carousel-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.carousel-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.fb-carousel {
+  overflow: hidden;
+  width: 100%;
+}
+
+.fb-track {
+  display: flex;
   gap: 16px;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
-.note-placeholder {
-  padding: 22px;
-  background: var(--bg-soft);
-  border: 1.5px dashed var(--border-strong);
+.fb-slide {
+  flex: 0 0 calc((100% - 32px) / 3);
+  min-width: 0;
+}
+
+.fb-card {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
+  background: var(--bg-soft);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.note-placeholder p {
-  margin: 0 0 8px;
-  font-size: 16px;
-  color: var(--ink-muted);
+.fb-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
 }
 
-.note-placeholder p:last-child {
-  margin-bottom: 0;
+.fb-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background: #141215;
+  display: block;
 }
 
-.note-placeholder strong {
-  color: var(--accent);
+.fb-cap {
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+  flex: 1;
+}
+
+.fb-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.fb-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: width 0.22s ease, background-color 0.22s ease;
+  position: relative;
+}
+
+.fb-dot::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+}
+
+.fb-dot.is-active {
+  width: 26px;
+  background: var(--accent);
 }
 
 /* 6. CÂU CHUYỆN BẾP & 7. CÁCH CHIÊN (Collapsible) */
@@ -1406,9 +1493,12 @@ h1, h2, h3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .ship-box,
-  .notes-grid {
+  .ship-box {
     grid-template-columns: 1fr;
+  }
+
+  .fb-slide {
+    flex: 0 0 calc((100% - 16px) / 2);
   }
 
   .contact-box {
@@ -1470,6 +1560,14 @@ h1, h2, h3 {
   .price-cards,
   .contact-cards {
     grid-template-columns: 1fr;
+  }
+
+  .fb-slide {
+    flex: 0 0 100%;
+  }
+
+  .fb-card img {
+    aspect-ratio: 4 / 5;
   }
 
   .spec-row {

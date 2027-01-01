@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261231b" />
+  <link rel="stylesheet" href="styles.css?v=20270101" />
 
   <!-- Structured Data: LocalBusiness + Product -->
   <script type="application/ld+json">
@@ -343,25 +343,75 @@
       </div>
     </section>
 
-    <!-- 5. KHÁCH NHẬN XÉT -->
+    <!-- 5. KHÁCH NHẬN XÉT (Feedback Carousel) -->
     <section class="section" id="nhan-xet">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Khách nhận xét</p>
-          <h2>Phản hồi từ người đã mua ăn thử</h2>
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">Khách nhận xét</p>
+            <h2>Phản hồi thật từ khách đã mua ăn thử</h2>
+          </div>
+          <div class="carousel-controls" aria-label="Điều khiển băng chuyền nhận xét">
+            <button type="button" class="carousel-btn" id="fbPrev" aria-label="Xem nhận xét trước">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6"/>
+              </svg>
+            </button>
+            <button type="button" class="carousel-btn" id="fbNext" aria-label="Xem nhận xét tiếp theo">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <div class="notes-grid">
-          <div class="note-placeholder">
-            <p><strong>Nhận xét 1</strong></p>
-          </div>
-          <div class="note-placeholder">
-            <p><strong>Nhận xét 2</strong></p>
-          </div>
-          <div class="note-placeholder">
-            <p><strong>Nhận xét 3</strong></p>
+        <div class="fb-carousel" id="fbCarousel" aria-roledescription="carousel" aria-label="Ảnh chụp phản hồi khách hàng">
+          <div class="fb-track" id="fbTrack">
+            <article class="fb-slide">
+              <button type="button" class="fb-card" data-lightbox="assets/images/feedback/feedback-01.webp" data-lightbox-group="feedback" data-caption="Khách mua về chiên ăn cơm khen ngon, chiều làm cơm chiên tiếp.">
+                <img src="assets/images/feedback/feedback-01.webp" width="720" height="1099" alt="Tin nhắn khách hàng khen lạp xưởng ngon, ba mẹ khen và chiều chiên cơm ăn tiếp" loading="lazy" decoding="async" />
+                <span class="fb-cap">“Lạp xưởng ngon, ba mẹ khen, chiều chiên cơm ăn tiếp”</span>
+              </button>
+            </article>
+
+            <article class="fb-slide">
+              <button type="button" class="fb-card" data-lightbox="assets/images/feedback/feedback-02.webp" data-lightbox-group="feedback" data-caption="Khách phản hồi ăn với cơm vừa miệng, không bị mặn.">
+                <img src="assets/images/feedback/feedback-02.webp" width="720" height="561" alt="Tin nhắn khách phản hồi lạp xưởng không mặn, ăn với cơm vừa miệng ngon" loading="lazy" decoding="async" />
+                <span class="fb-cap">“Không bị mặn, ăn với cơm vừa miệng ngon lắm”</span>
+              </button>
+            </article>
+
+            <article class="fb-slide">
+              <button type="button" class="fb-card" data-lightbox="assets/images/feedback/feedback-03.webp" data-lightbox-group="feedback" data-caption="Khách quen khen bắt được mối ngon, gia đình đặt liền 20kg.">
+                <img src="assets/images/feedback/feedback-03.webp" width="720" height="1107" alt="Tin nhắn khách khen bắt được mối ngon và chốt đơn 20kg" loading="lazy" decoding="async" />
+                <span class="fb-cap">“Bắt được mối ngon rồi — gia đình đặt 20kg chốt đơn”</span>
+              </button>
+            </article>
+
+            <article class="fb-slide">
+              <button type="button" class="fb-card" data-lightbox="assets/images/feedback/feedback-04.webp" data-lightbox-group="feedback" data-caption="Cơm rang lạp xưởng nhà làm bóng đẹp, khách khen nhìn ngon.">
+                <img src="assets/images/feedback/feedback-04.webp" width="720" height="973" alt="Ảnh đĩa cơm rang ăn cùng lạp xưởng bóng đẹp và tin nhắn khách khen ngon" loading="lazy" decoding="async" />
+                <span class="fb-cap">“Cơm rang lạp xưởng nhà làm — khách khen nhìn ngon quá”</span>
+              </button>
+            </article>
+
+            <article class="fb-slide">
+              <button type="button" class="fb-card" data-lightbox="assets/images/feedback/feedback-05.webp" data-lightbox-group="feedback" data-caption="Khách đặt đơn lớn gửi xe đi Sài Gòn và chuyển khoản xác nhận.">
+                <img src="assets/images/feedback/feedback-05.webp" width="720" height="1055" alt="Tin nhắn chốt đơn 20kg lạp xưởng gửi xe Sài Gòn và hóa đơn chuyển khoản" loading="lazy" decoding="async" />
+                <span class="fb-cap">“Đơn lớn 20kg gửi xe đi Sài Gòn — khách chuyển khoản chốt”</span>
+              </button>
+            </article>
+
+            <article class="fb-slide">
+              <button type="button" class="fb-card" data-lightbox="assets/images/feedback/feedback-06.webp" data-lightbox-group="feedback" data-caption="Khách đặt 5kg lạp xưởng heo + 5kg lạp xưởng bò (đã che thông tin cá nhân).">
+                <img src="assets/images/feedback/feedback-06.webp" width="720" height="998" alt="Ảnh phản hồi khách đặt 5kg lạp xưởng heo và 5kg lạp xưởng bò (đã che thông tin cá nhân)" loading="lazy" decoding="async" />
+                <span class="fb-cap">“Khách đặt 5kg lạp xưởng heo và 5kg lạp xưởng bò”</span>
+              </button>
+            </article>
           </div>
         </div>
+
+        <div class="fb-dots" id="fbDots" aria-label="Chọn trang nhận xét"></div>
       </div>
     </section>
 
@@ -672,6 +722,6 @@
     <div class="lightbox-thumbs" id="lightboxThumbs" aria-label="Chọn nhanh ảnh khác"></div>
   </div>
 
-  <script src="script.js?v=20261231b"></script>
+  <script src="script.js?v=20270101"></script>
 </body>
 </html>
