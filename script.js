@@ -347,10 +347,11 @@
     });
   }
 
-  // Hide only the 2 floating Zalo buttons when Contact/Footer is in view
+  // Hide floating Zalo buttons AND mobile sticky Zalo bar when Contact/Footer is in view
+  const mobileBar = document.querySelector('.mobile-bar');
   const contactSection = document.getElementById('lien-he');
   const siteFooter = document.querySelector('.site-footer');
-  if (floatZaloGroup && 'IntersectionObserver' in window) {
+  if ((floatZaloGroup || mobileBar) && 'IntersectionObserver' in window) {
     const visibleTargets = new Set();
     const observer = new IntersectionObserver(
       (entries) => {
@@ -358,7 +359,9 @@
           if (entry.isIntersecting) visibleTargets.add(entry.target);
           else visibleTargets.delete(entry.target);
         });
-        floatZaloGroup.classList.toggle('is-hidden', visibleTargets.size > 0);
+        const shouldHide = visibleTargets.size > 0;
+        if (floatZaloGroup) floatZaloGroup.classList.toggle('is-hidden', shouldHide);
+        if (mobileBar) mobileBar.classList.toggle('is-hidden', shouldHide);
       },
       { threshold: 0.1 }
     );

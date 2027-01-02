@@ -1532,7 +1532,7 @@ h1, h2, h3 {
   }
 
   .header-cta {
-    padding: 10px 14px;
+    display: none;
   }
 
   .hero {
@@ -1548,13 +1548,23 @@ h1, h2, h3 {
     margin-bottom: 12px;
   }
 
-  /* Mobile màn hình đầu chỉ 1 nút chính */
-  .hero-secondary-btn {
+  .hero-price-strip {
+    margin-bottom: 0;
+  }
+
+  .price-row {
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 0;
+  }
+
+  .price-row .sep {
     display: none;
   }
 
-  .hero-phones .btn {
-    width: 100%;
+  /* Trên mobile đã có thanh 2 nút Zalo cố định đáy nên ẩn bớt nút lặp ở Hero */
+  .hero-phones {
+    display: none;
   }
 
   .price-cards,
@@ -1631,6 +1641,13 @@ h1, h2, h3 {
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(8px);
     border-top: 1px solid var(--border);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .mobile-bar.is-hidden {
+    opacity: 0;
+    transform: translateY(100%);
+    pointer-events: none;
   }
 
   .mobile-bar-grid {
