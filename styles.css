@@ -1051,7 +1051,7 @@ h1, h2, h3 {
 }
 
 .float-zalo-alt {
-  background: #0052cc;
+  background: var(--zalo);
 }
 
 .float-badge {
@@ -1657,6 +1657,6 @@ h1, h2, h3 {
   }
 
   .mobile-bar-cta-alt {
-    background: #0052cc;
+    background: var(--zalo);
   }
 }
